@@ -1,3 +1,10 @@
-{
-  "message": "Привет из JSON!"
-}
+[
+  {
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    "likes": 124
+  },
+  {
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    "likes": 45
+  }
+]
