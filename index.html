@@ -2,18 +2,23 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Архив</title>
+    <title>Mini TikTok</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #000; color: #fff; overflow: hidden; }
+        .feed-container { width: 100vw; height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+        .video-card { position: relative; width: 100%; height: 100%; flex: 0 0 auto; scroll-snap-align: start; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .sidebar { position: absolute; right: 16px; bottom: 80px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .action-btn { background: none; border: none; color: #fff; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        .icon { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .active .heart-icon { fill: #ff2b54; stroke: #ff2b54; }
+        .count { font-size: 12px; margin-top: 4px; }
+    </style>
 </head>
 <body>
-    <div id="content">Загрузка...</div>
+    <div class="feed-container" id="feed"></div>
 
-    <script>
-        fetch('data.json')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('content').innerText = data.message;
-            })
-            .catch(error => console.error('Ошибка:', error));
-    </script>
+    <script src="renderer.js"></script>
 </body>
 </html>
