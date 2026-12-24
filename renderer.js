@@ -6,9 +6,17 @@ fetch('data.json')
       feed.innerHTML = '';
       data.forEach((item, index) => {
         const card = document.createElement('div');
-        card.className = 'video-card';
+        card.className = 'media-card';
+        
+        let mediaElement = '';
+        if (item.videoUrl.endsWith('.mp4')) {
+          mediaElement = `<video src="${item.videoUrl}" autoplay loop muted playsinline></video>`;
+        } else {
+          mediaElement = `<img src="${item.videoUrl}" alt="media" />`;
+        }
+
         card.innerHTML = `
-          <video src="${item.videoUrl}" autoplay loop muted playsinline></video>
+          ${mediaElement}
           <div class="sidebar">
             <button class="action-btn" data-index="${index}">
               <svg class="icon heart-icon" viewBox="0 0 24 24">
